@@ -15,7 +15,8 @@ this folder implements it; any other server that follows it works too.
 The site's content is a set of named collections, one per file in `src/data/`:
 
 `profile`, `copy`, `words`, `projects`, `experience`, `skills`, `education`,
-`certificates`, `cv`, `essays`, `tools`
+`certificates`, `cv`, `cvVersions`, `essays`, `tools`, and `letters` (the letter templates,
+used only by the admin page)
 
 Each value is exactly what the matching `src/data/<key>.json` file holds. The server does
 not look inside them, so new fields never need a server change.

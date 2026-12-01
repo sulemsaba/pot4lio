@@ -1,5 +1,5 @@
 // The site's words, links and projects, in English (en) and Kiswahili (sw).
-// They now live in src/data/*.json and are edited from the admin page (/admin/);
+// They now live in src/data/*.json and are edited from the admin page (/makorokoro/);
 // src/data/README.md explains each file. This module keeps the old names for the components.
 import { site } from './site.js'
 

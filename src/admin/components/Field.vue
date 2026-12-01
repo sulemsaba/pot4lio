@@ -23,8 +23,8 @@
   <!-- A list of things: projects' images, CV jobs, tools... -->
   <div v-else-if="node.type === 'array'" class="field field--array" :id="id">
     <div v-if="!headless && node.label" class="field-head">
-      <span class="label">{{ node.label }}</span>
-      <span class="count">{{ value.length }}</span>
+      <span class="label">{{ node.label }} <span class="count">{{ value.length }}</span></span>
+      <button v-if="node.optional" type="button" class="link-btn" @click="removeOptional">Remove</button>
     </div>
     <p v-if="node.warn" class="note note--warn warn"><Icon name="alert" :size="16" />{{ node.warn }}</p>
     <p v-if="!headless && node.help" class="help help--top">{{ node.help }}</p>
@@ -122,7 +122,7 @@
 import { computed, reactive, toRaw, watch } from 'vue'
 import { fieldId } from '../checks.js'
 import { reveal, state, toast } from '../store.js'
-import { clone, slugify } from '../util.js'
+import { clone, getPath, slugify } from '../util.js'
 import BlocksField from './BlocksField.vue'
 import I18nField from './I18nField.vue'
 import Icon from './Icon.vue'
@@ -179,7 +179,8 @@ function blankFor(node) {
   if (node.type === 'object') return Object.fromEntries(Object.entries(node.fields).filter(([, f]) => !f.optional).map(([name, f]) => [name, blankFor(f)]))
   return ''
 }
-const addOptional = () => set(blankFor(props.node))
+// A CV version's part starts as a copy of the main CV's, ready to change.
+const addOptional = () => set(props.node.copyFrom ? clone(getPath(state.draft, props.node.copyFrom)) ?? blankFor(props.node) : blankFor(props.node))
 const removeOptional = () => delete props.holder[props.k]
 
 // ---------- Lists ----------

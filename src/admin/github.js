@@ -1,7 +1,7 @@
 // Publishing without a server: the admin page writes the content files straight into the
 // GitHub repository, as one commit, with a token that only this browser knows. The push
 // to main starts the deploy workflow, and the site updates about a minute later.
-import { fileOf, KEYS } from '../data/index.js'
+import { ALL_KEYS as KEYS, fileOf } from '../data/admin.js'
 
 const API = 'https://api.github.com'
 

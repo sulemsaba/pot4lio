@@ -1,0 +1,93 @@
+{
+  "signature": "Kind regards,\nSuleiman Msaba\n+255 768 944 291\nsuleimanmsaba1@gmail.com\nPortfolio: https://sulemsaba.github.io/pot4lio/",
+  "templates": [
+    {
+      "id": "apply-developer",
+      "name": "Developer",
+      "group": "Apply for a job",
+      "cv": "developer",
+      "subject": "Application for {role} - Suleiman Msaba",
+      "body": "I am applying for the {role} position at {company}. {why}\n\nI am a software developer with a degree in Banking and Financial Services from the University of Dar es Salaam. I build and publish Android apps in Flutter (LigiPlay and MangiPlus are on Google Play) and responsive web apps with Vue, React, Python (FastAPI) and PostgreSQL. At Exxonim Company Limited I build websites, apps and internal business systems: I am the main developer of MangiPlus, a business system with Selcom checkout payments. In 2026 I also cleaned and migrated the Tanzania Red Cross Society's data into their new system.\n\nYou can see my work, including interactive pieces I built, at https://sulemsaba.github.io/pot4lio/ and my code at https://github.com/sulemsaba.\n\nMy CV is attached. I would welcome the chance to talk about how I can help {company}."
+    },
+    {
+      "id": "apply-banking",
+      "name": "Banking and customer service",
+      "group": "Apply for a job",
+      "cv": "banking",
+      "subject": "Application for {role} - Suleiman Msaba",
+      "body": "I am applying for the {role} position at {company}. {why}\n\nI hold a Bachelor of Commerce in Banking and Financial Services from the University of Dar es Salaam. During my internship at Tanzania Commercial Bank I served customers at the front office and teller desk, helped with daily transaction processing and kept accurate records, and joined field outreach in markets and shops, opening accounts and following up with traders. Since January 2025 I have worked at Exxonim Company Limited, where I support budgets, accounting records and reporting and build apps, so I am comfortable helping customers with digital banking, mobile money and payment apps. I explain services clearly in Kiswahili and English.\n\nMy CV is attached. Thank you for considering my application; I look forward to hearing from you."
+    },
+    {
+      "id": "apply-data",
+      "name": "Data and finance",
+      "group": "Apply for a job",
+      "cv": "data",
+      "subject": "Application for {role} - Suleiman Msaba",
+      "body": "I am applying for the {role} position at {company}. {why}\n\nIn 2026 I cleaned and organised the Tanzania Red Cross Society's data and moved it into their new database and system, on contract. At Exxonim Company Limited I support budgets, expenditure tracking, accounting records and reporting, and I build the tools behind them. I hold a Bachelor of Commerce in Banking and Financial Services from the University of Dar es Salaam, and I work with Excel, Power BI, SQL and Python.\n\nMy CV is attached. I would welcome the chance to discuss how I can help {company} keep its data accurate and useful."
+    },
+    {
+      "id": "apply-fintech",
+      "name": "Fintech, payments and sales",
+      "group": "Apply for a job",
+      "cv": "fintech",
+      "subject": "Application for {role} - Suleiman Msaba",
+      "body": "I am applying for the {role} position at {company}. {why}\n\nI am a banking graduate who builds mobile apps. I am the main developer of MangiPlus, a business system with Selcom checkout payments, and I use Selcom Pesa myself, so I understand digital payments from the customer's side and from the technical side. At Tanzania Commercial Bank I served customers at the front office and joined field outreach in markets and shops, talking to traders, opening accounts and following up. I explain digital payments to business owners in clear Kiswahili or English, I learn fast and I finish what I start. I am ready to travel within my assigned area.\n\nMy CV is attached. I would welcome the chance to help {company} reach more customers."
+    },
+    {
+      "id": "eoi-developer",
+      "name": "Developer or IT",
+      "group": "No job advertised (expression of interest)",
+      "cv": "developer",
+      "subject": "Expression of interest: developer roles - Suleiman Msaba",
+      "body": "I am writing to ask to be considered for developer or IT opportunities at {company}, now or when one opens. {why}\n\nI am a software developer with a degree in Banking and Financial Services from the University of Dar es Salaam. I build and publish Android apps in Flutter (LigiPlay and MangiPlus are on Google Play) and responsive web apps with Vue, React, Python (FastAPI) and PostgreSQL. At Exxonim Company Limited I build websites, apps and internal business systems, and in 2026 I cleaned and migrated the Tanzania Red Cross Society's data into their new system. My work: https://sulemsaba.github.io/pot4lio/ and https://github.com/sulemsaba.\n\nMy CV is attached. I would welcome the chance to discuss how I can contribute to {company}."
+    },
+    {
+      "id": "eoi-islamic-banking",
+      "name": "Islamic banking",
+      "group": "No job advertised (expression of interest)",
+      "cv": "islamic-banking",
+      "subject": "Expression of interest: Islamic banking roles - Suleiman Msaba",
+      "body": "I am writing to ask to be considered for opportunities at {company}, now or when one opens. I want to build my banking career in Shariah-compliant finance. {why}\n\nI hold a Bachelor of Commerce in Banking and Financial Services from the University of Dar es Salaam. During my internship at Tanzania Commercial Bank I served customers at the front office and teller desk, helped with daily transaction processing and book balancing, supported compliance documentation, and joined field outreach in markets and shops. At Exxonim Company Limited I support budgets, accounting records and reporting and build apps, so I am at ease with digital banking. I speak Kiswahili, English and Arabic.\n\nMy CV is attached. I would welcome the chance to discuss how I can contribute to {company}."
+    },
+    {
+      "id": "eoi-data",
+      "name": "Data, finance or M&E",
+      "group": "No job advertised (expression of interest)",
+      "cv": "data",
+      "subject": "Expression of interest: data and finance roles - Suleiman Msaba",
+      "body": "I am writing to ask to be considered for data, finance or monitoring and evaluation opportunities at {company}, now or when one opens. {why}\n\nIn 2026 I cleaned and organised the Tanzania Red Cross Society's data and moved it into their new database and system, on contract. At Exxonim Company Limited I support budgets, expenditure tracking, accounting records and reporting, and I build the tools behind them. I hold a Bachelor of Commerce in Banking and Financial Services from the University of Dar es Salaam, and I work with Excel, Power BI, SQL and Python.\n\nMy CV is attached. I would welcome the chance to discuss how I can help {company} keep its data accurate and useful."
+    },
+    {
+      "id": "eoi-payments",
+      "name": "Payments, telecom or fintech",
+      "group": "No job advertised (expression of interest)",
+      "cv": "fintech",
+      "subject": "Expression of interest: payments and digital services roles - Suleiman Msaba",
+      "body": "I am writing to ask to be considered for opportunities in payments, digital services or sales at {company}, now or when one opens. {why}\n\nI am a banking graduate who builds mobile apps. I am the main developer of MangiPlus, a business system with Selcom checkout payments, and I use Selcom Pesa myself, so I understand digital payments from the customer's side and from the technical side. At Tanzania Commercial Bank I served customers at the front office and joined field outreach in markets and shops. I explain digital services to business owners in clear Kiswahili or English, I learn fast and I finish what I start.\n\nMy CV is attached. I would welcome the chance to discuss how I can help {company} reach more customers."
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up (no reply after 7 working days)",
+      "group": "After applying",
+      "cv": "",
+      "subject": "Follow-up: application for {role} - Suleiman Msaba",
+      "body": "I applied for the {role} position on {date} and wanted to make sure my application reached you. I remain very interested in the role and in {company}, and I am happy to send anything else you need.\n\nThank you for your time."
+    },
+    {
+      "id": "thank-you",
+      "name": "Thank you after an interview",
+      "group": "After applying",
+      "cv": "",
+      "subject": "Thank you - {role} interview - Suleiman Msaba",
+      "body": "Thank you for the opportunity to interview for the {role} role. I enjoyed learning more about {company}, and it made me even more certain that this is the work I want to do.\n\nI am ready to bring my experience and skills to the role, and to deliver on the goals you set.\n\nThank you again for your time. I look forward to hearing from you."
+    },
+    {
+      "id": "after-no",
+      "name": "If the answer is no (keep the door open)",
+      "group": "After applying",
+      "cv": "",
+      "subject": "Thank you - {role} - Suleiman Msaba",
+      "body": "Thank you for letting me know, and for considering my application for the {role} role. I am still very keen to work with {company}, and I would be grateful to be considered for future roles. If you are able to share any feedback, it would help me improve."
+    }
+  ]
+}

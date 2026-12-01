@@ -1,0 +1,371 @@
+[
+  {
+    "id": "developer",
+    "name": "Developer",
+    "use": "Software, web, app and IT jobs",
+    "headline": [
+      "Software Developer: Flutter, Web and Python",
+      "Banking and Finance Graduate"
+    ],
+    "profile": "Software developer with a banking and finance degree. I build and publish Android apps (Flutter) and responsive, interactive websites and web apps (Vue, React, Python and FastAPI, PostgreSQL), and I understand the business side: budgets, records and reporting. In 2026 I cleaned and migrated the Tanzania Red Cross Society’s data into their new system.",
+    "experience": [
+      {
+        "role": "Software Development and Business Operations",
+        "org": "Exxonim Company Limited, Dar es Salaam",
+        "dates": "Jan 2025 to present",
+        "bullets": [
+          "Build and maintain websites, web apps, Android apps and internal business systems.",
+          "Develop database-backed features and APIs; test, troubleshoot and improve them.",
+          "Support budgets, expenditure tracking, accounting records, internal reporting and audit-related analysis.",
+          "Work with stakeholders to turn requirements into tools that improve accuracy and efficiency."
+        ]
+      },
+      {
+        "role": "Data Cleaning and Migration (contract)",
+        "org": "Tanzania Red Cross Society",
+        "dates": "2026",
+        "bullets": [
+          "Cleaned and organised the organisation’s data and fed it into their new database and system."
+        ]
+      },
+      {
+        "role": "Banking Intern",
+        "org": "Tanzania Commercial Bank, Dar es Salaam",
+        "dates": "Jul 2024 to Sep 2024",
+        "bullets": [
+          "Served customers at the front office and teller desk, including account-related enquiries.",
+          "Assisted with daily transaction processing and back-office book balancing.",
+          "Supported accurate records and compliance documentation."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banking",
+    "name": "Banking and customer service",
+    "use": "Customer service, front office and banking jobs",
+    "headline": [
+      "Banking, Customer Service and Operations",
+      "Banking and Finance Graduate, at ease with apps"
+    ],
+    "profile": "Banking and finance graduate with front-office and teller experience at Tanzania Commercial Bank. I serve customers with patience and accuracy, explain banking and digital services clearly in Kiswahili and English, and handle transactions and records with care. I also build mobile apps and business systems, so I am comfortable helping customers with digital banking, mobile money and payment apps.",
+    "experience": [
+      {
+        "role": "Software Development and Business Operations",
+        "org": "Exxonim Company Limited, Dar es Salaam",
+        "dates": "Jan 2025 to present",
+        "bullets": [
+          "Work with clients and colleagues to understand what they need, and turn it into tools that improve accuracy and efficiency.",
+          "Support budgets, expenditure tracking, accounting records, internal reporting and audit-related analysis.",
+          "Build and maintain websites, web apps and Android apps; test, troubleshoot and improve them."
+        ]
+      },
+      {
+        "role": "Data Cleaning and Migration (contract)",
+        "org": "Tanzania Red Cross Society",
+        "dates": "2026",
+        "bullets": [
+          "Cleaned and organised the organisation’s data and fed it into their new database and system."
+        ]
+      },
+      {
+        "role": "Banking Intern",
+        "org": "Tanzania Commercial Bank, Dar es Salaam",
+        "dates": "Jul 2024 to Sep 2024",
+        "bullets": [
+          "Served customers at the front office and teller desk, including account-related enquiries.",
+          "Joined field outreach in markets and shops: talked to traders, opened accounts, encouraged deposits and followed up.",
+          "Assisted with daily transaction processing and back-office book balancing.",
+          "Supported accurate records and compliance documentation."
+        ]
+      }
+    ],
+    "skills": [
+      [
+        "Customer service",
+        "Front office and teller service, account enquiries, clear explanations in Kiswahili and English"
+      ],
+      [
+        "Banking operations",
+        "Transaction processing, book balancing, compliance documentation, accurate records"
+      ],
+      [
+        "Finance and reporting",
+        "Budgeting, accounting records, financial reporting, audit support, Excel, Power BI"
+      ],
+      [
+        "Digital",
+        "Android and web apps (I build and support them), troubleshooting, Flutter, Python, SQL"
+      ]
+    ],
+    "projects": [
+      {
+        "name": "MangiPlus",
+        "what": "Android app for small and medium-sized businesses.",
+        "tech": "Google Play"
+      },
+      {
+        "name": "LigiPlay",
+        "what": "Android app for eFootball leagues: fixtures, results from screenshots, live tables.",
+        "tech": "Flutter, FastAPI · Google Play"
+      }
+    ],
+    "projectsNote": "More of my work: sulemsaba.github.io/pot4lio",
+    "order": [
+      "profile",
+      "experience",
+      "skills",
+      "education",
+      "projects",
+      "more",
+      "referees"
+    ]
+  },
+  {
+    "id": "islamic-banking",
+    "name": "Islamic banking",
+    "use": "Islamic banks, Islamic banking units and takaful",
+    "headline": [
+      "Banking and Finance Graduate",
+      "Building a career in Islamic banking"
+    ],
+    "profile": "Banking and finance graduate (University of Dar es Salaam, 2025) who wants to build his career in Shariah-compliant finance. At Tanzania Commercial Bank I served customers at the front office and teller desk and helped with transaction processing, book balancing and compliance documentation. At Exxonim Company Limited I support budgets, accounting records and reporting and build apps, so I am at ease with digital banking. I understand accounts and KYC, and I speak Kiswahili, English and Arabic.",
+    "experience": [
+      {
+        "role": "Software Development and Business Operations",
+        "org": "Exxonim Company Limited, Dar es Salaam",
+        "dates": "Jan 2025 to present",
+        "bullets": [
+          "Work with clients and colleagues to understand what they need, and turn it into tools that improve accuracy and efficiency.",
+          "Support budgets, expenditure tracking, accounting records, internal reporting and audit-related analysis.",
+          "Build and maintain websites, web apps and Android apps; test, troubleshoot and improve them."
+        ]
+      },
+      {
+        "role": "Data Cleaning and Migration (contract)",
+        "org": "Tanzania Red Cross Society",
+        "dates": "2026",
+        "bullets": [
+          "Cleaned and organised the organisation’s data and fed it into their new database and system."
+        ]
+      },
+      {
+        "role": "Banking Intern",
+        "org": "Tanzania Commercial Bank, Dar es Salaam",
+        "dates": "Jul 2024 to Sep 2024",
+        "bullets": [
+          "Served customers at the front office and teller desk, including account-related enquiries.",
+          "Joined field outreach in markets and shops: talked to traders, opened accounts, encouraged deposits and followed up.",
+          "Assisted with daily transaction processing and back-office book balancing.",
+          "Supported accurate records and compliance documentation."
+        ]
+      }
+    ],
+    "skills": [
+      [
+        "Customer service",
+        "Front office and teller service, account enquiries, clear explanations in Kiswahili and English"
+      ],
+      [
+        "Banking operations",
+        "Transaction processing, book balancing, compliance documentation, accurate records"
+      ],
+      [
+        "Finance and reporting",
+        "Budgeting, accounting records, financial reporting, audit support, Excel, Power BI"
+      ],
+      [
+        "Digital",
+        "Android and web apps (I build and support them), troubleshooting, Flutter, Python, SQL"
+      ]
+    ],
+    "projects": [
+      {
+        "name": "MangiPlus",
+        "what": "Android app for small and medium-sized businesses.",
+        "tech": "Google Play"
+      },
+      {
+        "name": "LigiPlay",
+        "what": "Android app for eFootball leagues: fixtures, results from screenshots, live tables.",
+        "tech": "Flutter, FastAPI · Google Play"
+      }
+    ],
+    "projectsNote": "More of my work: sulemsaba.github.io/pot4lio",
+    "order": [
+      "profile",
+      "experience",
+      "skills",
+      "education",
+      "projects",
+      "more",
+      "referees"
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Data and finance",
+    "use": "Data, monitoring and evaluation, finance and accounts jobs",
+    "headline": [
+      "Data and Finance Analyst",
+      "Banking and Finance Graduate who also codes"
+    ],
+    "profile": "Banking and finance graduate who works with data and numbers every day. In 2026 I cleaned and organised the Tanzania Red Cross Society’s data and moved it into their new database and system. At Exxonim I support budgets, expenditure tracking, accounting records and reporting, and I build the tools behind them. Careful with records; Excel, Power BI, SQL and Python.",
+    "experience": [
+      {
+        "role": "Software Development and Business Operations",
+        "org": "Exxonim Company Limited, Dar es Salaam",
+        "dates": "Jan 2025 to present",
+        "bullets": [
+          "Support budgets, expenditure tracking, accounting records and internal reporting.",
+          "Assist with audit-related processes and financial and operational analysis.",
+          "Build database-backed tools and reports that make records more accurate and work faster.",
+          "Build and maintain websites, web apps and Android apps."
+        ]
+      },
+      {
+        "role": "Data Cleaning and Migration (contract)",
+        "org": "Tanzania Red Cross Society",
+        "dates": "2026",
+        "bullets": [
+          "Cleaned and organised the organisation’s data and fed it into their new database and system."
+        ]
+      },
+      {
+        "role": "Banking Intern",
+        "org": "Tanzania Commercial Bank, Dar es Salaam",
+        "dates": "Jul 2024 to Sep 2024",
+        "bullets": [
+          "Served customers at the front office and teller desk, including account-related enquiries.",
+          "Assisted with daily transaction processing and back-office book balancing.",
+          "Supported accurate records and compliance documentation."
+        ]
+      }
+    ],
+    "skills": [
+      [
+        "Data",
+        "Data cleaning and migration, Excel (PivotTables, Power Query), Power BI, SQL, Python (pandas)"
+      ],
+      [
+        "Finance",
+        "Budgeting, expenditure tracking, accounting records, financial reporting, audit support"
+      ],
+      [
+        "Development",
+        "Python, FastAPI, PostgreSQL, MySQL, JavaScript, Flutter"
+      ],
+      [
+        "Banking",
+        "Transaction processing, book balancing, compliance documentation"
+      ]
+    ],
+    "projects": [
+      {
+        "name": "MangiPlus",
+        "what": "Android app for small and medium-sized businesses.",
+        "tech": "Google Play"
+      },
+      {
+        "name": "LigiPlay",
+        "what": "Android app for eFootball leagues: fixtures, results from screenshots, live tables.",
+        "tech": "Flutter, FastAPI · Google Play"
+      }
+    ],
+    "projectsNote": "More of my work: sulemsaba.github.io/pot4lio",
+    "order": [
+      "profile",
+      "experience",
+      "skills",
+      "projects",
+      "education",
+      "more",
+      "referees"
+    ]
+  },
+  {
+    "id": "fintech",
+    "name": "Fintech and payments",
+    "use": "Payments, mobile money and fintech sales jobs",
+    "headline": [
+      "Customer-focused, Tech-savvy Banking Graduate",
+      "Ready to grow merchants, agents and digital payments"
+    ],
+    "profile": "Banking and finance graduate who builds mobile apps, with front-office and market outreach experience at Tanzania Commercial Bank. I am the main developer of MangiPlus, a business system with Selcom checkout payments, and I use Selcom Pesa myself, so I understand digital payments from the customer's side and the technical side. I understand accounts, transactions and KYC, and I explain digital payments in clear Kiswahili or English. I learn fast and I am relentless about execution: I took two Android apps all the way to Google Play. Happy to travel.",
+    "experience": [
+      {
+        "role": "Software Development and Business Operations",
+        "org": "Exxonim Company Limited, Dar es Salaam",
+        "dates": "Jan 2025 to present",
+        "bullets": [
+          "Work with clients and colleagues to turn their needs into tools that make work faster and more accurate.",
+          "Build and launch websites, web apps and Android apps for businesses and organisations.",
+          "Support budgets, expenditure tracking, accounting records and internal reporting."
+        ]
+      },
+      {
+        "role": "Data Cleaning and Migration (contract)",
+        "org": "Tanzania Red Cross Society",
+        "dates": "2026",
+        "bullets": [
+          "Cleaned and organised the organisation’s data and fed it into their new database and system."
+        ]
+      },
+      {
+        "role": "Banking Intern",
+        "org": "Tanzania Commercial Bank, Dar es Salaam",
+        "dates": "Jul 2024 to Sep 2024",
+        "bullets": [
+          "Served customers at the front office and teller desk, including account-related enquiries.",
+          "Joined field outreach in markets and shops: talked to traders, opened accounts, encouraged deposits and followed up.",
+          "Assisted with daily transaction processing and back-office book balancing.",
+          "Supported accurate records and compliance documentation."
+        ]
+      }
+    ],
+    "skills": [
+      [
+        "Customer-focused",
+        "Front-office and teller service at a bank; patient, clear answers that build trust"
+      ],
+      [
+        "Tech-savvy",
+        "Build and publish Android and web apps (Flutter, Python, SQL); quick to learn payment tools"
+      ],
+      [
+        "Communication",
+        "Kiswahili and English (also Arabic); I explain money and technology in plain words"
+      ],
+      [
+        "Target-oriented",
+        "Track budgets, expenditure and results in Excel and Power BI; I finish what I start"
+      ],
+      [
+        "Banking and KYC",
+        "Accounts, transaction processing, book balancing, compliance documentation"
+      ]
+    ],
+    "projects": [
+      {
+        "name": "MangiPlus",
+        "what": "Android app and business system for small and medium-sized businesses, with Selcom checkout payments for partner shops. I am the main developer.",
+        "tech": "Flutter, FastAPI, Selcom · Google Play"
+      },
+      {
+        "name": "LigiPlay",
+        "what": "Android app for eFootball leagues: fixtures, results from screenshots, live tables.",
+        "tech": "Flutter, FastAPI · Google Play"
+      }
+    ],
+    "projectsNote": "Websites for businesses and organisations, and more: sulemsaba.github.io/pot4lio",
+    "order": [
+      "profile",
+      "experience",
+      "projects",
+      "skills",
+      "education",
+      "more",
+      "referees"
+    ]
+  }
+]

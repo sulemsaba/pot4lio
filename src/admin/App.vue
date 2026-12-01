@@ -24,8 +24,8 @@
 
     <nav id="side" class="side" aria-label="Sections">
       <ul>
-        <li v-for="s in sections" :key="s.id">
-          <a :href="`#/${s.id === 'overview' ? '' : s.id}`" :aria-current="route.section === s.id ? 'page' : undefined" @click="navOpen = false">
+        <li v-for="s in sections.filter((x) => !x.hidden)" :key="s.id">
+          <a :href="`#/${s.id === 'overview' ? '' : s.id}`" :aria-current="route.section === s.id || (s.id === 'documents' && ['cv-versions', 'letters'].includes(route.section)) ? 'page' : undefined" @click="navOpen = false">
             <Icon :name="s.icon" :size="17" />
             <span>{{ s.label }}</span>
             <span v-if="sectionChanged(s)" class="dot" title="Changed since publishing"></span>
@@ -34,7 +34,6 @@
         </li>
       </ul>
       <p class="side-foot">
-        <a v-if="state.draft.profile.stats?.umami" href="https://cloud.umami.is" target="_blank" rel="noopener"><Icon name="eye" :size="14" /> Visitor statistics</a>
         <a href="../" target="_blank" rel="noopener"><Icon name="external" :size="14" /> The live site</a>
       </p>
     </nav>
@@ -71,7 +70,11 @@
       <CollectionView v-else-if="route.section === 'words'" :keys="['words']" title="Kiswahili words" intro="The word card on Home: tap to flip, tap again for the next word." />
       <CopyView v-else-if="route.section === 'copy'" />
       <ChangesView v-else-if="route.section === 'changes'" @publish="publishOpen = true" @go="go" />
+      <DocumentsView v-else-if="route.section === 'documents'" />
+      <DetailView v-else-if="route.section === 'cv-versions'" ckey="cvVersions" section="cv-versions" site-page="cv" :item-id="route.item" title="CV versions" intro="Versions of your CV for different kinds of jobs. Each one changes only the parts it gives; the rest comes from your main CV." add-label="New version" />
+      <CollectionView v-else-if="route.section === 'letters'" :keys="['letters']" title="Letter templates" intro="The emails and letters you send to employers. Use them from CVs and letters." />
       <InboxView v-else-if="route.section === 'inbox'" />
+      <VisitorsView v-else-if="route.section === 'visitors'" />
       <HistoryView v-else-if="route.section === 'history'" :key="state.mode + state.connected" />
       <SettingsView v-else-if="route.section === 'settings'" />
     </main>
@@ -102,10 +105,12 @@ import ChangesView from './views/ChangesView.vue'
 import CollectionView from './views/CollectionView.vue'
 import CopyView from './views/CopyView.vue'
 import DetailView from './views/DetailView.vue'
+import DocumentsView from './views/DocumentsView.vue'
 import HistoryView from './views/HistoryView.vue'
 import InboxView from './views/InboxView.vue'
 import OverviewView from './views/OverviewView.vue'
 import SettingsView from './views/SettingsView.vue'
+import VisitorsView from './views/VisitorsView.vue'
 
 // ---------- Where you are: #/projects/levo ----------
 const known = new Set([...sections.map((s) => s.id), 'changes'])

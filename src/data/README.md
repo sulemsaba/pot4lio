@@ -1,6 +1,6 @@
 # The site's content
 
-Everything the site says, one JSON file per part. The admin page (`/admin/`) edits these
+Everything the site says, one JSON file per part. The admin page (`/makorokoro/`) edits these
 files and publishes them back here; you can also edit them by hand. Text in English and
 Kiswahili is written as `{ "en": "...", "sw": "..." }`. In most text, `**words like this**`
 show a shade stronger. A link left empty (`""`) is hidden on the site.
@@ -34,6 +34,12 @@ show a shade stronger. A link left empty (`""`) is hidden on the site.
   colour that reads on it. Excel, Power BI, Matplotlib, SQL and VS Code have no free logo,
   so they get a plain line drawing (`stroke` is its line weight).
 - `words.json`: the word of Kiswahili card on Home.
+- `cvVersions.json`: versions of the CV for kinds of jobs. Each has an `id` (its page is
+  `#/cv/<id>`), a `name`, what to `use` it for, and only the parts that differ from `cv.json`
+  (`headline`, `profile`, `experience`, `skills`, `projects`, `order` of sections...).
+- `letters.json`: the email and letter templates used in the admin page (never on the public
+  site): a `signature` and `templates`, each with `{company}`, `{role}`, `{why}` or `{date}`
+  where those go, and the CV version to attach.
 - `cv.json`: the CV page and its PDF, in English. Referees here are names and roles only:
   their phone numbers and emails stay in `private/referees.json`, never on the website.
 

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found - Suleiman Msaba</title>
+    <meta name="theme-color" content="#ffffff" />
+    <!--
+      GitHub Pages shows this page for any address that does not exist, at any depth, so
+      everything it needs is inside it and every link is a full address (__SITE_URL__ is
+      filled in by the build).
+    -->
+    <script>
+      ;(function () {
+        var saved = null
+        var lang = null
+        try {
+          saved = localStorage.getItem('theme')
+          lang = localStorage.getItem('lang')
+        } catch (e) {}
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0e0e10' : '#ffffff')
+        if (!lang) lang = (navigator.language || '').toLowerCase().indexOf('sw') === 0 ? 'sw' : 'en'
+        document.documentElement.setAttribute('lang', lang === 'sw' ? 'sw' : 'en')
+      })()
+    </script>
+    <link rel="icon" href="__SITE_URL__/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --muted: #6e6e73;
+        --line: #e8e8ec;
+        --soft: #f7f7f9;
+        --sky: #05a1f2;
+        --font: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      :root[data-theme='dark'] {
+        --bg: #0e0e10;
+        --ink: #f2f2f4;
+        --muted: #a1a1a9;
+        --line: #27272c;
+        --soft: #1a1a1f;
+        --sky: #3fb6f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem 1rem;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1rem/1.55 var(--font);
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        width: min(36rem, 100%);
+      }
+      .code {
+        margin: 0 0 1.5rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .card {
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+        border-radius: clamp(1.25rem, 3vw, 2rem);
+        background: var(--soft);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 7vw, 3rem);
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      h1 > span > span {
+        color: var(--muted);
+      }
+      .lede {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 1.0625rem;
+        max-width: 34ch;
+      }
+      .word {
+        display: flex;
+        gap: 0.75rem;
+        align-items: baseline;
+        margin: 1.75rem 0 0;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.9375rem;
+      }
+      .word b {
+        font-weight: 650;
+      }
+      .word i {
+        color: var(--muted);
+        font-style: normal;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.875rem;
+        padding: 0 1.25rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: border-color 0.25s ease;
+      }
+      a:hover {
+        border-color: var(--ink);
+      }
+      a.main {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--bg);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--sky);
+        outline-offset: 3px;
+      }
+      ::selection {
+        background: var(--sky);
+        color: #fff;
+      }
+      [lang='en'] .sw,
+      [lang='sw'] .en {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">404</p>
+      <div class="card">
+        <h1>
+          <span class="en">Pole. <span>This page is not here.</span></span>
+          <span class="sw">Pole. <span>Ukurasa huu haupo.</span></span>
+        </h1>
+        <p class="lede en">The link may be old, or the address may have a typo. Everything else is right where it was.</p>
+        <p class="lede sw">Huenda kiungo ni cha zamani, au anwani ina kosa. Kila kitu kingine kipo pale pale.</p>
+        <nav>
+          <a class="main" href="__SITE_URL__/"><span class="en">Go to Home</span><span class="sw">Rudi Mwanzo</span></a>
+          <a href="__SITE_URL__/#/work"><span class="en">See the work</span><span class="sw">Tazama kazi</span></a>
+          <a href="__SITE_URL__/#/contact"><span class="en">Contact</span><span class="sw">Wasiliana</span></a>
+        </nav>
+        <p class="word">
+          <b>Pole</b>
+          <i class="en">What we say in Kiswahili when something goes wrong for you.</i>
+          <i class="sw">Tunavyosema mtu akipatwa na jambo, hata dogo kama hili.</i>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

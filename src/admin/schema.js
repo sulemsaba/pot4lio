@@ -15,11 +15,15 @@ const RICH = 'Put **two stars** around words to show them a shade stronger.'
 
 export const sections = [
   { id: 'overview', label: 'Overview', icon: 'home' },
+  { id: 'visitors', label: 'Visitors', icon: 'eye' },
   { id: 'profile', label: 'Profile and links', icon: 'user', key: 'profile', page: '' },
   { id: 'projects', label: 'Projects', icon: 'grid', key: 'projects', page: 'work' },
   { id: 'essays', label: 'Writing', icon: 'pen', key: 'essays', page: 'writing' },
   { id: 'about', label: 'About page', icon: 'list', keys: ['experience', 'skills', 'education', 'certificates', 'tools'], page: 'about' },
   { id: 'cv', label: 'CV', icon: 'file', key: 'cv', page: 'cv' },
+  { id: 'documents', label: 'CVs and letters', icon: 'download', keys: ['cvVersions', 'letters'], page: 'cv' },
+  { id: 'cv-versions', label: 'CV versions', key: 'cvVersions', page: 'cv', hidden: true },
+  { id: 'letters', label: 'Letter templates', key: 'letters', hidden: true },
   { id: 'words', label: 'Kiswahili words', icon: 'chat', key: 'words', page: '' },
   { id: 'copy', label: 'Site text', icon: 'type', key: 'copy', page: '' },
   { id: 'inbox', label: 'Inbox', icon: 'inbox', needs: 'server' },
@@ -37,6 +41,8 @@ export const titles = {
   education: 'Education',
   certificates: 'Certificates',
   cv: 'CV',
+  cvVersions: 'CV versions',
+  letters: 'Letter templates',
   essays: 'Writing',
   tools: 'Tools',
 }
@@ -306,6 +312,57 @@ export const schema = {
         of: { type: 'object', fields: { name: t('Name'), role: t('Role'), org: t('Organisation') } },
       },
       refereesNote: t('Note under the referees'),
+    },
+  },
+}
+
+// CV versions: each one replaces only the parts it gives; the rest comes from the main CV.
+const versionParts = Object.fromEntries(
+  Object.entries(schema.cv.fields)
+    .filter(([key]) => !['name', 'contact'].includes(key))
+    .map(([key, field]) => [key, { ...field, optional: true, copyFrom: ['cv', key], help: `${field.help ? `${field.help} ` : ''}Leave it out to use the main CV.` }]),
+)
+schema.cvVersions = {
+  type: 'array',
+  view: 'detail',
+  itemLabel: (item) => item.name || 'New version',
+  itemMeta: (item) => item.use || '',
+  itemThumb: () => '',
+  itemId: (item) => item.id,
+  newItem: () => ({ id: 'new-version', name: '', use: '' }),
+  of: {
+    type: 'object',
+    fields: {
+      name: t('Name', { help: 'Shown on the buttons: Banking, Developer...' }),
+      id: { type: 'slug', label: 'Address', help: 'Its page is #/cv/<address>, and its PDF is cv/suleiman-msaba-cv-<address>.pdf after the next publish.' },
+      use: t('Use it for', { placeholder: 'Software, web and app jobs' }),
+      ...versionParts,
+      order: { type: 'list', label: 'Order of sections', optional: true, help: 'Any of: profile, experience, projects, education, skills, more, referees. Leave it out for the usual order.' },
+    },
+  },
+}
+
+const GROUPS = ['Apply for a job', 'No job advertised (expression of interest)', 'After applying']
+schema.letters = {
+  type: 'object',
+  fields: {
+    signature: area('Signature', { rows: 5, help: 'Added under every email.' }),
+    templates: {
+      type: 'array',
+      label: 'Templates',
+      itemLabel: (item) => item.name || 'New template',
+      newItem: () => ({ id: 'new-template', name: '', group: GROUPS[0], cv: '', subject: 'Application for {role} - Suleiman Msaba', body: '' }),
+      of: {
+        type: 'object',
+        fields: {
+          name: t('Name'),
+          id: { type: 'slug', label: 'Address' },
+          group: { type: 'select', label: 'Group', options: GROUPS.map((g) => [g, g]) },
+          cv: { type: 'select', label: 'CV to attach', options: (draft) => [['', 'None'], ['main', 'Main CV'], ...(draft.cvVersions || []).map((v) => [v.id, v.name])] },
+          subject: t('Subject'),
+          body: area('Text', { rows: 12, help: 'Write {company}, {role}, {why} or {date} where those go; they are filled in when you write a letter. The greeting and the signature are added for you.' }),
+        },
+      },
     },
   },
 }

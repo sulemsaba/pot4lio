@@ -34,7 +34,7 @@ uvicorn app.main:app --reload --port 8000
 - The database and images go in `server/data/` (not in git).
 
 To try the website against it: start the site with `VITE_API_URL=http://localhost:8000 npm run dev`
-in the main folder, then open the admin page at http://localhost:3000/admin/.
+in the main folder, then open the admin page at http://localhost:3000/makorokoro/.
 
 ## Tests
 
@@ -102,7 +102,7 @@ The API only listens on `127.0.0.1`, so the world reaches it through Caddy alone
    from the Actions tab. The deploy passes `VITE_API_URL` to the build.
 3. Make sure `ALLOWED_ORIGINS` on the server includes `https://sulemsaba.github.io` (and
    your own domain, if the site moves to one).
-4. Open the admin page, https://sulemsaba.github.io/pot4lio/admin/, go to **Settings**,
+4. Open the admin page, https://sulemsaba.github.io/pot4lio/makorokoro/, go to **Settings**,
    **Server**, enter the address and sign in.
 
 From then on the site reads its content from the server. The files in `src/data/` stay
