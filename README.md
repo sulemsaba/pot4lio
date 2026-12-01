@@ -15,8 +15,8 @@ npm run preview  # check the production build
 
 ## Edit the content
 
-Open the admin page: `http://localhost:3000/admin/` while `npm run dev` runs, or
-`https://sulemsaba.github.io/pot4lio/admin/` on the live site. It edits everything the
+Open the admin page: `http://localhost:3000/makorokoro/` while `npm run dev` runs, or
+`https://sulemsaba.github.io/pot4lio/makorokoro/` on the live site. It edits everything the
 site says, in English and Kiswahili side by side: profile and links, projects (with their
 pictures), essays, the About page, the CV, the Kiswahili words and every other line of
 site text. A preview beside the editor shows the real site with your changes as you type.
@@ -45,6 +45,20 @@ Before publishing, the admin page lists what will change, and its Overview flags
 a look: missing Kiswahili, pictures with no description, long dashes, two projects with the
 same address, and referee contact details (which must stay private).
 
+### CVs and letters
+
+The admin page's **CVs and letters** section holds:
+
+- **CV versions** for different kinds of jobs (`src/data/cvVersions.json`): Developer, Banking and customer service, Islamic banking, Data and finance, Fintech and payments. Each version replaces only the parts it gives (headline, profile, experience...); the rest comes from the main CV. Each one has its own page (`#/cv/<id>`), and every deploy prints its PDF to `cv/suleiman-msaba-cv-<id>.pdf`. Pick one with a button, then "Save as PDF" (your latest edits, through the print window) or download the published PDF.
+- **Referees' phone numbers and emails** stay on your own device: you enter or import them in that section, and they are added only when you save a CV as PDF with the box ticked. They are never published.
+- **Letter templates** (`src/data/letters.json`, used only by the admin page): pick one, fill in the company, the role and one sentence on why them, and get a complete email or a formal letter to copy, open in Gmail or save as PDF, with the matching CV named.
+
+To print every version with the referees' contacts on your computer: `npm run cv:versions -- --into ~/Desktop/me/makorokoro/_CVs`. Tailored CVs for one employer still live in `private/` (see the CV section below).
+
+### Pages that do not exist
+
+`404.html` is the page the host shows for an address that does not exist (GitHub Pages looks for it). Everything it needs is inside it, and its links are full addresses. An unknown address after the `#` shows the same message inside the site.
+
 ### Visitor statistics
 
 The site can count its visitors with Umami (free at cloud.umami.is): countries and cities,
@@ -52,7 +66,9 @@ devices, browsers, pages, where visitors came from and when, plus clicks on the 
 WhatsApp, email and phone links (`src/analytics.js`). It sets no cookies and identifies
 nobody. It stays off until you paste your Umami website ID in the admin page (Profile and
 links, Visitor statistics) and publish, and it never counts visits from your own computer
-(localhost) or from the draft preview.
+(localhost) or from the draft preview. The admin page's Visitors section shows it all, including each
+CV download with its time, place and device, once you paste an Umami API key there (made in
+Umami under Settings, API keys); the key stays in that browser.
 
 ## Your own server (later)
 

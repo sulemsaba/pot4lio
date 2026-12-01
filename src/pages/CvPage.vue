@@ -6,7 +6,7 @@
         <p v-if="t.cvLanguageNote" class="note swap">{{ t.cvLanguageNote }}</p>
       </div>
       <div class="actions">
-        <a class="button button--ink" :href="profile.links.cv" download>
+        <a class="button button--ink" :href="pdfHref" download>
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.75v8.5M3.25 6.5 7 10.25l3.75-3.75M2 12.5h10" /></svg>
           <span class="swap">{{ t.downloadPdf }}</span>
         </a>
@@ -18,13 +18,13 @@
     <article class="sheet reveal" :style="{ '--i': 2 }" lang="en" aria-label="Curriculum vitae">
       <header class="sheet-head">
         <div class="cv-who">
-          <h2 class="cv-name">{{ cv.name }}</h2>
+          <h2 class="cv-name">{{ doc.name }}</h2>
           <p class="cv-headline">
-            <span v-for="line in cv.headline" :key="line">{{ line }}</span>
+            <span v-for="line in doc.headline" :key="line">{{ line }}</span>
           </p>
         </div>
         <div class="cv-reach">
-          <ul v-for="(group, g) in cv.contact" :key="g" class="cv-contact">
+          <ul v-for="(group, g) in doc.contact" :key="g" class="cv-contact">
             <li v-for="item in group" :key="item.text">
               <a v-if="item.href" :href="item.href">{{ item.text }}</a>
               <span v-else>{{ item.text }}</span>
@@ -37,11 +37,11 @@
       <template v-for="part in order" :key="part">
       <section v-if="part === 'profile'" class="cv-section">
         <h3 class="cv-heading">Profile</h3>
-        <p class="cv-text">{{ cv.profile }}</p>
+        <p class="cv-text">{{ doc.profile }}</p>
       </section>
       <section v-if="part === 'experience'" class="cv-section">
         <h3 class="cv-heading">Experience</h3>
-        <div v-for="job in cv.experience" :key="job.role" class="cv-entry">
+        <div v-for="job in doc.experience" :key="job.role" class="cv-entry">
           <p class="cv-line">
             <strong>{{ job.role }}</strong>
             <span class="cv-dates">{{ job.dates }}</span>
@@ -55,17 +55,17 @@
       <section v-if="part === 'projects'" class="cv-section">
         <h3 class="cv-heading">Projects</h3>
         <ul class="cv-projects">
-          <li v-for="project in cv.projects" :key="project.name">
+          <li v-for="project in doc.projects" :key="project.name">
             <strong>{{ project.name }}</strong>
             <span>{{ project.what }}</span>
             <span v-if="project.tech" class="cv-muted">{{ project.tech }}</span>
           </li>
         </ul>
-        <p class="cv-note">{{ cv.projectsNote }}</p>
+        <p class="cv-note">{{ doc.projectsNote }}</p>
       </section>
       <section v-if="part === 'education'" class="cv-section">
         <h3 class="cv-heading">Education</h3>
-        <div v-for="item in cv.education" :key="item.degree" class="cv-entry cv-entry--tight">
+        <div v-for="item in doc.education" :key="item.degree" class="cv-entry cv-entry--tight">
           <p class="cv-line">
             <span><strong>{{ item.degree }}</strong><span class="cv-muted">, {{ item.school }}</span></span>
             <span class="cv-dates">{{ item.dates }}</span>
@@ -75,7 +75,7 @@
       <section v-if="part === 'skills'" class="cv-section">
         <h3 class="cv-heading">Skills</h3>
         <dl class="cv-pairs">
-          <template v-for="[label, items] in cv.skills" :key="label">
+          <template v-for="[label, items] in doc.skills" :key="label">
             <dt>{{ label }}</dt>
             <dd>{{ items }}</dd>
           </template>
@@ -85,20 +85,20 @@
         <section class="cv-section">
           <h3 class="cv-heading">Certifications</h3>
           <ul class="cv-bullets">
-            <li v-for="item in cv.certifications" :key="item">{{ item }}</li>
+            <li v-for="item in doc.certifications" :key="item">{{ item }}</li>
           </ul>
         </section>
         <section class="cv-section">
           <h3 class="cv-heading">Languages</h3>
-          <p class="cv-text">{{ cv.languages }}</p>
+          <p class="cv-text">{{ doc.languages }}</p>
           <h3 class="cv-heading cv-heading--next">Interests</h3>
-          <p class="cv-text">{{ cv.interests }}</p>
+          <p class="cv-text">{{ doc.interests }}</p>
         </section>
       </div>
       <section v-if="part === 'referees'" class="cv-section">
         <h3 class="cv-heading">Referees</h3>
         <ul class="cv-referees">
-          <li v-for="person in cv.referees" :key="person.name">
+          <li v-for="person in doc.referees" :key="person.name">
             <strong>{{ person.name }}</strong>
             <span>{{ person.role }}</span>
             <span class="cv-muted">{{ person.org }}</span>
@@ -108,7 +108,7 @@
             </template>
           </li>
         </ul>
-        <p v-if="!hasContacts" class="cv-note">{{ cv.refereesNote }}</p>
+        <p v-if="!hasContacts" class="cv-note">{{ doc.refereesNote }}</p>
       </section>
       </template>
     </article>
@@ -116,37 +116,81 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { cv } from '../cv.js'
 import { profile } from '../content.js'
+import { site } from '../site.js'
 import RichText from '../components/RichText.vue'
 
-defineProps({
+const props = defineProps({
   lang: { type: String, required: true },
   t: { type: Object, required: true },
   focus: { type: String, default: '' },
 })
 
+// #/cv shows the main CV. #/cv/<version> shows one of the CV versions made for a kind of
+// job (src/data/cvVersions.json, edited in the admin page): the parts it gives replace the
+// main CV's, and everything else stays the same.
+const version = computed(() => (props.focus ? site.cvVersions.find((v) => v.id === props.focus) || null : null))
+const doc = computed(() => {
+  if (!version.value) return cv
+  const { id, name, use, ...parts } = version.value
+  return { ...cv, ...parts }
+})
+const pdfHref = computed(() => (version.value ? `cv/suleiman-msaba-cv-${version.value.id}.pdf` : profile.links.cv))
+
 const print = () => window.print()
 
-const order = computed(() => cv.order || ['profile', 'experience', 'projects', 'education', 'skills', 'more', 'referees'])
+const order = computed(() => doc.value.order || ['profile', 'experience', 'projects', 'education', 'skills', 'more', 'referees'])
 
-// Referees' phone numbers and emails are never part of the site. Only the private PDF
-// passes them in (?referees=..., base64url JSON) when it prints this page.
-function readContacts() {
+// Referees' phone numbers and emails are never part of the site. They come in only when
+// you print: from the private PDF script (?referees=..., base64url JSON, on your own
+// computer), or from the admin page on this same device, which leaves them in this
+// browser for a moment (pot4lio:print) and never sends them anywhere.
+const toMap = (list) =>
+  Object.fromEntries((list || []).filter((p) => p && p.name).map((p) => [p.name, { phone: p.phone || '', email: p.email || '' }]))
+
+function readHandoff() {
+  // The admin page's small preview never takes it: only the CV opened for printing does.
+  if (window.self !== window.top) return null
+  try {
+    const raw = localStorage.getItem('pot4lio:print')
+    if (!raw) return null
+    localStorage.removeItem('pot4lio:print')
+    const data = JSON.parse(raw)
+    return Date.now() - data.at < 2 * 60 * 1000 ? data : null
+  } catch {
+    return null
+  }
+}
+
+function readContacts(handoff) {
+  if (handoff?.referees?.length) return toMap(handoff.referees)
   try {
     const raw = new URLSearchParams(window.location.search).get('referees')
     if (!raw) return {}
     const b64 = raw.replace(/-/g, '+').replace(/_/g, '/')
     const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
-    const list = JSON.parse(new TextDecoder().decode(bytes))
-    return Object.fromEntries(list.filter((p) => p && p.name).map((p) => [p.name, { phone: p.phone || '', email: p.email || '' }]))
+    return toMap(JSON.parse(new TextDecoder().decode(bytes)))
   } catch {
     return {}
   }
 }
-const contacts = readContacts()
+const handoff = readHandoff()
+const contacts = readContacts(handoff)
 const hasContacts = Object.keys(contacts).length > 0
+
+// Sent here by the admin page's "Print or save as PDF": open the print dialog once the
+// fonts are ready.
+onMounted(async () => {
+  if (!handoff?.print) return
+  try {
+    await document.fonts?.ready
+  } catch {
+    // print anyway
+  }
+  setTimeout(() => window.print(), 700)
+})
 </script>
 
 <style scoped>

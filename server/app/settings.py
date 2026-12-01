@@ -20,6 +20,8 @@ KEYS = (
     "education",
     "certificates",
     "cv",
+    "cvVersions",
+    "letters",
     "essays",
     "tools",
 )

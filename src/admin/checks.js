@@ -43,8 +43,8 @@ export function describe(key, path, draft) {
 
 // Where a path lives in the admin page: the section, and the item for projects and essays.
 export function locate(key, path, draft) {
-  const section = ['experience', 'skills', 'education', 'certificates', 'tools'].includes(key) ? 'about' : key
-  if ((key === 'projects' || key === 'essays') && typeof path[0] === 'number') {
+  const section = ['experience', 'skills', 'education', 'certificates', 'tools'].includes(key) ? 'about' : { cvVersions: 'cv-versions' }[key] || key
+  if ((key === 'projects' || key === 'essays' || key === 'cvVersions') && typeof path[0] === 'number') {
     const item = draft[key][path[0]]
     return { section, item: schema[key].itemId(item) }
   }
@@ -131,6 +131,14 @@ export function runChecks(draft) {
   ;(draft.cv?.referees || []).forEach((ref, i) => {
     const text = Object.values(ref).join(' ')
     if (/@|\+?\d[\d\s-]{7,}/.test(text)) add('error', 'A referee has an email or phone number. Those stay private: remove it.', 'cv', ['referees', i])
+  })
+
+  // CV versions: each needs its own clean address.
+  const versionIds = new Set()
+  ;(draft.cvVersions || []).forEach((v, i) => {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(v.id || '')) add('error', 'The address needs lowercase letters, numbers and hyphens only.', 'cvVersions', [i, 'id'])
+    else if (versionIds.has(v.id)) add('error', 'Two CV versions have the same address.', 'cvVersions', [i, 'id'])
+    versionIds.add(v.id)
   })
 
   if (!draft.profile?.links?.linkedin) add('info', 'LinkedIn is hidden until you add a link.', 'profile', ['links', 'linkedin'])

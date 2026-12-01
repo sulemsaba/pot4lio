@@ -3,7 +3,7 @@
 //   draft      your working copy, saved in this browser on every change
 // Publishing sends the difference to wherever "mode" says (see Settings).
 import { computed, reactive, ref, watch } from 'vue'
-import { bundled, fileOf, KEYS } from '../data/index.js'
+import { allBundled as bundled, ALL_KEYS as KEYS, fileOf } from '../data/admin.js'
 import { clearDraft, readDraft, writeDraft } from '../draft.js'
 import { createGitHub } from './github.js'
 import { prepareImage } from './images.js'

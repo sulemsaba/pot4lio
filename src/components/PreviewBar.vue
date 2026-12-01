@@ -2,7 +2,7 @@
   <aside v-if="preview.on && !preview.framed" class="preview-bar" aria-label="Draft preview">
     <span class="dot" aria-hidden="true"></span>
     <span class="text">Draft preview<span class="when" v-if="saved">, saved {{ saved }}</span></span>
-    <a class="link" href="./admin/">Back to admin</a>
+    <a class="link" href="./makorokoro/">Back to admin</a>
     <a class="link" :href="exitHref">Exit</a>
   </aside>
 </template>
@@ -69,6 +69,11 @@ const exitHref = computed(() => {
 }
 @media (max-width: 30rem) {
   .when {
+    display: none;
+  }
+}
+@media print {
+  .preview-bar {
     display: none;
   }
 }

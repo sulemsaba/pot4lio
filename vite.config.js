@@ -25,11 +25,13 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
-    // Two pages: the site, and the admin page at /admin/ that edits it.
+    // The site, the admin page at /makorokoro/ that edits it, and the not-found page.
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('index.html', import.meta.url)),
-        admin: fileURLToPath(new URL('admin/index.html', import.meta.url)),
+        makorokoro: fileURLToPath(new URL('makorokoro/index.html', import.meta.url)),
+        // Shown by the host for addresses that do not exist (GitHub Pages looks for 404.html).
+        notFound: fileURLToPath(new URL('404.html', import.meta.url)),
       },
     },
   },

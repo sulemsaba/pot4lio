@@ -53,11 +53,12 @@ import HomePage from './pages/HomePage.vue'
 import AboutPage from './pages/AboutPage.vue'
 import WorkPage from './pages/WorkPage.vue'
 import ContactPage from './pages/ContactPage.vue'
+import NotFoundPage from './pages/NotFoundPage.vue'
 
 // The menu shows five pages; the CV has its own button in the footer (and on Home).
 const menu = ['home', 'about', 'work', 'writing', 'contact']
 const pages = [...menu, 'cv']
-const views = { home: HomePage, about: AboutPage, work: WorkPage, writing: WritingPage, cv: CvPage, contact: ContactPage }
+const views = { home: HomePage, about: AboutPage, work: WorkPage, writing: WritingPage, cv: CvPage, contact: ContactPage, notfound: NotFoundPage }
 
 const languages = [
   { code: 'en', short: 'EN', name: 'English' },
@@ -72,7 +73,8 @@ function readRoute() {
   if (hash.startsWith('/')) {
     const [page, sub = ''] = hash.slice(1).split('/')
     if (page === 'play') return { page: 'writing', sub: '' }
-    return pages.includes(page) ? { page, sub } : { page: 'home', sub: '' }
+    if (!page) return { page: 'home', sub: '' }
+    return pages.includes(page) ? { page, sub } : { page: 'notfound', sub: '' }
   }
   if (projects.some((project) => project.id === hash)) return { page: 'work', sub: hash }
   if (hash === 'contact') return { page: 'contact', sub: '' }

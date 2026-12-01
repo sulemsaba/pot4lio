@@ -11,7 +11,8 @@ import certificates from './certificates.json'
 import cv from './cv.json'
 import essays from './essays.json'
 import tools from './tools.json'
+import cvVersions from './cvVersions.json'
 
-export const bundled = { profile, copy, words, projects, experience, skills, education, certificates, cv, essays, tools }
+export const bundled = { profile, copy, words, projects, experience, skills, education, certificates, cv, cvVersions, essays, tools }
 export const KEYS = Object.keys(bundled)
 export const fileOf = (key) => `src/data/${key}.json`

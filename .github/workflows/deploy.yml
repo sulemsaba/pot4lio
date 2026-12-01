@@ -29,13 +29,13 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
-      # Print the CV PDF again from the CV page, so an edit made in the admin page reaches
-      # the PDF too. If this fails, the PDF already in public/ is the one that ships.
+      # Print the CV PDF again from the CV page, and one PDF per CV version (dist/cv), so an
+      # edit made in the admin page reaches the PDFs too. If this fails, the PDF already in public/ is the one that ships.
       - name: Print the CV PDF
         continue-on-error: true
         env:
           CHROME: google-chrome
-        run: node scripts/cv-pdf.mjs && cp public/suleiman-msaba-cv.pdf dist/
+        run: node scripts/cv-pdf.mjs && cp public/suleiman-msaba-cv.pdf dist/ && node scripts/cv-pdf.mjs --versions
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

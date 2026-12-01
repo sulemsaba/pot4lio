@@ -1,5 +1,5 @@
 // Everything the site says lives in the JSON files in src/data, one per collection. The
-// admin page (/admin/) edits them; the build carries them, so the site works on any
+// admin page (/makorokoro/) edits them; the build carries them, so the site works on any
 // static host with no server. Two things can replace them while the site runs:
 //
 //  - Preview: with ?preview in the address, the site shows the admin's unpublished draft

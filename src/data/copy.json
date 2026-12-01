@@ -240,7 +240,11 @@
     "copy": "Copy",
     "copied": "Copied",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "notFoundTitle": "**Pole.** This page is not here.",
+    "notFoundText": "The link may be old, or the address may have a typo. Everything else is right where it was.",
+    "notFoundHome": "Go to Home",
+    "notFoundWord": "What we say in Kiswahili when something goes wrong for you."
   },
   "sw": {
     "nav": {
@@ -483,6 +487,10 @@
     "copy": "Nakili",
     "copied": "Imenakiliwa",
     "github": "GitHub",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "notFoundTitle": "**Pole.** Ukurasa huu haupo.",
+    "notFoundText": "Huenda kiungo ni cha zamani, au anwani ina kosa. Kila kitu kingine kipo pale pale.",
+    "notFoundHome": "Rudi Mwanzo",
+    "notFoundWord": "Tunavyosema mtu akipatwa na jambo, hata dogo kama hili."
   }
 }
