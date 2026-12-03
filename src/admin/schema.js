@@ -24,6 +24,7 @@ export const sections = [
   { id: 'documents', label: 'CVs and letters', icon: 'download', keys: ['cvVersions', 'letters'], page: 'cv' },
   { id: 'cv-versions', label: 'CV versions', key: 'cvVersions', page: 'cv', hidden: true },
   { id: 'letters', label: 'Letter templates', key: 'letters', hidden: true },
+  { id: 'my-documents', label: 'My documents', icon: 'lock' },
   { id: 'words', label: 'Kiswahili words', icon: 'chat', key: 'words', page: '' },
   { id: 'copy', label: 'Site text', icon: 'type', key: 'copy', page: '' },
   { id: 'inbox', label: 'Inbox', icon: 'inbox', needs: 'server' },

@@ -57,6 +57,7 @@ const ICONS = {
   mail: ['M4 6h16v12H4z', 'm4 7 8 6 8-6'],
   link: ['M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1', 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],
   dot: ['M12 12h.01'],
+  lock: ['M6 11h12v9H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3', 'M12 15v2'],
 }
 
 const paths = computed(() => ICONS[props.name] || ICONS.dot)
