@@ -69,13 +69,26 @@ export function createGitHub({ owner, repo, branch, token }) {
       return Object.fromEntries(listing.filter((f) => f.name.endsWith('.json')).map((f) => [f.name.slice(0, -5), f.sha]))
     },
 
-    // One commit with every changed file. files: [{ path, text } or { path, base64 }].
+    // The names of the files in one folder of the repository ([] when it is not there).
+    async list(dir) {
+      try {
+        const items = await call(`/contents/${dir}?ref=${encodeURIComponent(branch)}`)
+        return Array.isArray(items) ? items.filter((item) => item.type === 'file').map((item) => item.name) : []
+      } catch (error) {
+        if (error.status === 404) return []
+        throw error
+      }
+    },
+
+    // One commit with every changed file. files: [{ path, text }, { path, base64 } or
+    // { path, remove: true }].
     async commit(message, files) {
       for (let attempt = 0; attempt < 2; attempt++) {
         const ref = await call(`/git/ref/heads/${encodeURIComponent(branch)}`)
         const parent = await call(`/git/commits/${ref.object.sha}`)
         const blobs = await Promise.all(
           files.map(async (file) => {
+            if (file.remove) return { path: file.path, mode: '100644', type: 'blob', sha: null }
             const blob = await call('/git/blobs', {
               method: 'POST',
               body: file.base64 != null ? { content: file.base64, encoding: 'base64' } : { content: file.text, encoding: 'utf-8' },
@@ -87,7 +100,7 @@ export function createGitHub({ owner, repo, branch, token }) {
         const commit = await call('/git/commits', { method: 'POST', body: { message, tree: tree.sha, parents: [ref.object.sha] } })
         try {
           await call(`/git/refs/heads/${encodeURIComponent(branch)}`, { method: 'PATCH', body: { sha: commit.sha, force: false } })
-          return { sha: commit.sha, url: `https://github.com/${owner}/${repo}/commit/${commit.sha}`, blobs: Object.fromEntries(blobs.map((b) => [b.path, b.sha])) }
+          return { sha: commit.sha, url: `https://github.com/${owner}/${repo}/commit/${commit.sha}`, blobs: Object.fromEntries(blobs.filter((b) => b.sha).map((b) => [b.path, b.sha])) }
         } catch (error) {
           // Someone pushed in between: build the commit again on top of theirs, once.
           if (attempt === 0 && (error.status === 409 || error.status === 422)) continue

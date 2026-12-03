@@ -11,7 +11,8 @@
     "cv:pdf": "vite build && node scripts/cv-pdf.mjs && vite build",
     "cv:pdf:private": "vite build && node scripts/cv-pdf.mjs --private",
     "cv:versions": "vite build && node scripts/cv-pdf.mjs --private --versions",
-    "content": "node scripts/content.mjs"
+    "content": "node scripts/content.mjs",
+    "locked": "node scripts/locked.mjs"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.0",

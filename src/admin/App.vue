@@ -73,6 +73,7 @@
       <DocumentsView v-else-if="route.section === 'documents'" />
       <DetailView v-else-if="route.section === 'cv-versions'" ckey="cvVersions" section="cv-versions" site-page="cv" :item-id="route.item" title="CV versions" intro="Versions of your CV for different kinds of jobs. Each one changes only the parts it gives; the rest comes from your main CV." add-label="New version" />
       <CollectionView v-else-if="route.section === 'letters'" :keys="['letters']" title="Letter templates" intro="The emails and letters you send to employers. Use them from CVs and letters." />
+      <VaultView v-else-if="route.section === 'my-documents'" />
       <InboxView v-else-if="route.section === 'inbox'" />
       <VisitorsView v-else-if="route.section === 'visitors'" />
       <HistoryView v-else-if="route.section === 'history'" :key="state.mode + state.connected" />
@@ -110,6 +111,7 @@ import HistoryView from './views/HistoryView.vue'
 import InboxView from './views/InboxView.vue'
 import OverviewView from './views/OverviewView.vue'
 import SettingsView from './views/SettingsView.vue'
+import VaultView from './views/VaultView.vue'
 import VisitorsView from './views/VisitorsView.vue'
 
 // ---------- Where you are: #/projects/levo ----------
